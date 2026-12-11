@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Control de cambios</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; font-size: 13px; margin: 12px; color: #1f2937; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input { width: 100%; box-sizing: border-box; padding: 6px; }
+  button { margin-top: 8px; padding: 6px 10px; cursor: pointer; }
+  #estado { margin: 10px 0; padding: 8px; border-radius: 4px; background: #eef2ff; }
+  #estado.err { background: #fee2e2; }
+  #estado.ok { background: #dcfce7; }
+  #registro { list-style: none; padding: 0; margin: 8px 0 0; max-height: 260px; overflow-y: auto; font-size: 12px; }
+  #registro li { padding: 3px 0; border-bottom: 1px solid #e5e7eb; }
+  #registro li.err { color: #b91c1c; }
+  .leyenda span { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; }
+</style>
+</head>
+<body>
+  <h1>Control de cambios – Laboratorio</h1>
+  <div id="estado">Iniciando…</div>
+
+  <label for="usuario">Usuario (nombre o iniciales)</label>
+  <input id="usuario" type="text" placeholder="Ej.: M. Pérez" />
+  <button id="guardarUsuario">Guardar usuario</button>
+
+  <div class="leyenda" style="margin-top:12px">
+    <div><span style="background:#92d050"></span>Verde: dato ingresado, sin cambios</div>
+    <div><span style="background:#ff4d4d"></span>Rojo: cambio de 0 a 3 min tras el primer registro</div>
+    <div><span style="background:#ffe066"></span>Amarillo: cambio de más de 3 a 5 min</div>
+  </div>
+
+  <button id="preparar">Preparar hoja activa (reiniciar semáforo)</button>
+  <div id="confirmar" style="display:none; margin-top:8px">
+    Se borra el semáforo de la hoja activa. Los datos escritos no se tocan.
+    <br /><button id="confirmarSi">Confirmar</button> <button id="confirmarNo">Cancelar</button>
+  </div>
+
+  <label>Últimos eventos</label>
+  <ul id="registro"></ul>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
