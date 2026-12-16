@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Control de cambios – Azúcar Blanco</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; font-size: 13px; margin: 12px; color: #1f2937; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  h2 { font-size: 13px; margin: 14px 0 4px; }
+  label { display: block; margin: 8px 0 3px; font-weight: 600; }
+  input, select { width: 100%; box-sizing: border-box; padding: 6px; }
+  button { margin-top: 8px; padding: 6px 10px; cursor: pointer; }
+  section { border-top: 1px solid #e5e7eb; margin-top: 12px; padding-top: 6px; }
+  #estado { margin: 10px 0; padding: 8px; border-radius: 4px; background: #eef2ff; }
+  #estado.err { background: #fee2e2; }
+  #estado.ok { background: #dcfce7; }
+  #registro { list-style: none; padding: 0; margin: 8px 0 0; max-height: 240px; overflow-y: auto; font-size: 12px; }
+  #registro li { padding: 3px 0; border-bottom: 1px solid #e5e7eb; }
+  #registro li.err { color: #b91c1c; }
+  .leyenda span { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; }
+</style>
+</head>
+<body>
+  <h1>Control de cambios – Azúcar Blanco</h1>
+  <div id="estado">Iniciando…</div>
 
+  <section id="seccionInicial" style="display:none">
+    <h2>Configuración inicial</h2>
+    <p>Cree el usuario <b>Gestión Calidad Laboratorio</b>: es el único que crea usuarios y pone o cambia contraseñas. Si ya hay usuarios creados, debe haber iniciado sesión como Supervisor de calidad. Si no hay ninguno, el control de acceso está desactivado hasta que lo cree.</p>
+    <label for="supNombre">Usuario</label>
+    <input id="supNombre" type="text" value="Gestión Calidad Laboratorio" readonly />
+    <label for="supClave">Contraseña (mínimo 8 caracteres)</label>
+    <input id="supClave" type="password" autocomplete="new-password" />
+    <button id="crearSupervisor">Crear usuario</button>
+  </section>
+
+  <section id="seccionSesion" style="display:none">
+    <h2>Sesión</h2>
+    <div id="sesionActual">Sin sesión iniciada</div>
+    <div id="formLogin">
+      <label for="selUsuario">Usuario</label>
+      <select id="selUsuario"></select>
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="off" />
+      <button id="iniciarSesion">Iniciar sesión</button>
+    </div>
+    <button id="cerrarSesion" style="display:none">Cerrar sesión</button>
+  </section>
+
+  <section id="seccionAdmin" style="display:none">
+    <h2>Administración de usuarios (Gestión Calidad Laboratorio)</h2>
+    <label for="nuevoNombre">Nuevo usuario</label>
+    <input id="nuevoNombre" type="text" autocomplete="off" />
+    <label for="nuevoRol">Puesto</label>
+    <select id="nuevoRol"></select>
+    <label for="nuevaClave">Contraseña (mínimo 8 caracteres)</label>
+    <input id="nuevaClave" type="password" autocomplete="new-password" />
+    <button id="agregarUsuario">Agregar usuario</button>
+
+    <label for="selAdminUsuario" style="margin-top:14px">Usuario existente</label>
+    <select id="selAdminUsuario"></select>
+    <label for="claveNueva">Nueva contraseña</label>
+    <input id="claveNueva" type="password" autocomplete="new-password" />
+    <button id="cambiarClave">Cambiar contraseña</button>
+    <button id="desactivarUsuario">Desactivar usuario</button>
+  </section>
+
+  <section>
+    <div class="leyenda">
+      <div><span style="background:#92d050"></span>Verde: dato ingresado, sin cambios</div>
+      <div><span style="background:#ff4d4d"></span>Rojo: cambio de 0 a 3 min tras el primer registro</div>
+      <div><span style="background:#ffe066"></span>Amarillo: cambio de más de 3 a 5 min</div>
+      <div style="margin-top:6px">Si una celda se cambia <b>más de 3 veces</b>, el cambio se revierte y se pide la contraseña de un Analista de especiales, un Supervisor de calidad o Gestión Calidad Laboratorio. Mientras no se autorice se conserva el valor anterior; al autorizar, queda el valor que se intentó escribir.</div>
+    </div>
+    <button id="preparar">Preparar hoja activa (reiniciar semáforo y contadores)</button>
+    <div id="confirmar" style="display:none; margin-top:8px">
+      Se borran el semáforo y los contadores de cambios de la hoja activa. Los datos escritos no se tocan.
+      <br /><button id="confirmarSi">Confirmar</button> <button id="confirmarNo">Cancelar</button>
+    </div>
+  </section>
+
+  <section>
+    <label>Últimos eventos</label>
+    <ul id="registro"></ul>
+  </section>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
